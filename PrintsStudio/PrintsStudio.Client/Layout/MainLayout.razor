@@ -1,0 +1,35 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+
+<div class="page ps-shell ps-layout">
+    @if (!HideChrome)
+    {
+        <PrintsStudio.Client.Pages.NavComponent />
+    }
+
+    <main class="ps-layout-main">
+        <div class="main-stage ps-content-shell">
+            @Body
+        </div>
+    </main>
+
+    @if (!HideChrome)
+    {
+        <PrintsStudio.Client.Pages.FooterComponent />
+    }
+</div>
+
+@code {
+    private bool HideChrome
+    {
+        get
+        {
+            var path = Navigation.ToBaseRelativePath(Navigation.Uri)
+                .Split('?', '#')[0]
+                .Trim('/')
+                .ToLowerInvariant();
+
+            return path is "nav" or "footer";
+        }
+    }
+}
